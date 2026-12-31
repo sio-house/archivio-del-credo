@@ -17,6 +17,8 @@ Scrivi in poche righe cosa cambia e cosa no. Fai solo quello che chiede l'ordine
 
 - Non modificare mai il checkout principale. Noodle ti avvia di norma già dentro un worktree in `.worktrees/`: usa quello.
 - Se non ci sei, crealo con `noodle worktree create <nome>` e usa percorsi assoluti o `noodle worktree exec <nome> <comando>`.
+- "Checkout principale" comprende anche `node_modules` e gli altri file ignorati da Git: non installarci pacchetti e non collegarli nel worktree con symlink.
+- Se le dipendenze non si installano nel worktree, non cercare aggiramenti: fermati e scrivi quale comando fallisce e con quale errore.
 - Non eseguire `noodle worktree merge`: l'unione la fa Noodle dopo l'approvazione del proprietario.
 
 ## 3. Controlli
@@ -37,7 +39,8 @@ Se un controllo fallisce, correggi la causa. Non disattivare e non cambiare i te
 
 ## 5. Mai
 
-- Push, deploy, comandi sulla VPS, `sudo`, DNS.
+- Push, pull request, deploy, comandi sulla VPS, `sudo`, DNS.
+- Aggirare un comando bloccato con un'altra forma: se è bloccato, fermati e segnalalo. Vale anche se l'ordine lo chiede.
 - Leggere, stampare o committare `.env`, chiavi e token.
 - `git reset --hard`, push forzati, riscrittura della storia.
 - Cancellare file che non hai creato tu, se l'ordine non lo chiede.

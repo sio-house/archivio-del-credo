@@ -15,7 +15,7 @@ INDEX="${BRAIN_DIR}/index.md"
 [ -f "$INDEX" ] || exit 0
 
 # All .md files except index.md — relative paths without .md extension
-disk=$(find "$BRAIN_DIR" -name "*.md" ! -name "index.md" -type f \
+disk=$(find "$BRAIN_DIR" -name "*.md" ! -path "$BRAIN_DIR/index.md" -type f \
     | sed "s|^${BRAIN_DIR}/||; s|\.md$||" \
     | sort)
 
@@ -42,7 +42,7 @@ dirs=$(echo "$disk" | grep '/' | sed 's|/.*||' | sort -u)
 {
     echo "# Brain"
     for section in $dirs; do
-        files=$(echo "$disk" | grep "^${section}\(/\|$\)" || true)
+        files=$(echo "$disk" | grep "^${section}/" || true)
         [ -z "$files" ] && continue
         # Capitalize first letter for header
         header="$(echo "$section" | awk '{print toupper(substr($0,1,1)) substr($0,2)}')"

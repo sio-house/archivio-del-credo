@@ -9,7 +9,11 @@ paths = [".agents/skills"]
 
 # Noodle avvia gli agenti senza richieste di conferma: questi blocchi valgono solo per loro.
 [agents.claude]
-args = ["--disallowedTools=Bash(git push:*),Bash(git reset --hard:*),Bash(gh:*),Bash(sudo:*),Bash(ssh:*),Bash(scp:*),Bash(rsync:*),Bash(wrangler:*),Bash(npx wrangler:*),Read(**/.env),Read(**/.env.local),Read(**/.env.backup.*),mcp__microbiz-ops,mcp__MCP_DOCKER"]
+# Il primo riconosce i comandi dal testo; il secondo fa fallire push e gh qualunque sia la forma del comando.
+args = [
+  "--disallowedTools=Bash(git push:*),Bash(git reset --hard:*),Bash(gh:*),Bash(sudo:*),Bash(ssh:*),Bash(scp:*),Bash(rsync:*),Bash(wrangler:*),Bash(npx wrangler:*),Read(**/.env),Read(**/.env.local),Read(**/.env.backup.*),mcp__microbiz-ops,mcp__MCP_DOCKER",
+  '--settings={"env":{"GH_TOKEN":"bloccato-per-gli-agenti-noodle","GIT_CONFIG_COUNT":"4","GIT_CONFIG_KEY_0":"remote.origin.pushurl","GIT_CONFIG_VALUE_0":"/push-bloccato-per-gli-agenti-noodle","GIT_CONFIG_KEY_1":"url./push-bloccato-per-gli-agenti-noodle/.pushInsteadOf","GIT_CONFIG_VALUE_1":"https://github.com/","GIT_CONFIG_KEY_2":"url./push-bloccato-per-gli-agenti-noodle/.pushInsteadOf","GIT_CONFIG_VALUE_2":"git@github.com:","GIT_CONFIG_KEY_3":"url./push-bloccato-per-gli-agenti-noodle/.pushInsteadOf","GIT_CONFIG_VALUE_3":"ssh://git@github.com/"}}'
+]
 
 [adapters.backlog.scripts]
 sync = "adapters/backlog-sync"
