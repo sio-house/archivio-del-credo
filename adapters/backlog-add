@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+REPO="sio-house/archivio-del-credo"
+# JSON su stdin: {"title": "...", "body": "..."}. Stampa il numero della issue.
+jq -e '{title: (.title | select(length > 0)), body: (.body // ""), labels: ["noodle"]}' \
+  | gh api "repos/$REPO/issues" --method POST --input - --jq '.number'

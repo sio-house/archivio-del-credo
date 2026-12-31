@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+REPO="sio-house/archivio-del-credo"
+# Numero come primo argomento, JSON su stdin con title e/o body.
+id=${1:-}
+case "$id" in ''|*[!0-9]*) echo "numero issue mancante" >&2; exit 1 ;; esac
+jq -e 'with_entries(select(.key == "title" or .key == "body")) | select(length > 0)' \
+  | gh api "repos/$REPO/issues/$id" --method PATCH --input - --silent

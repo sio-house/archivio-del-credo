@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+REPO="sio-house/archivio-del-credo"
+# Solo issue aperte dal proprietario con etichetta "noodle".
+gh api --paginate "repos/$REPO/issues?state=open&labels=noodle&creator=sio-house&per_page=100" \
+  --jq '.[] | select(.pull_request | not) | {id: (.number | tostring), title: .title, status: "open", tags: [.labels[].name], body: ((.body // "")[0:4000])} | tojson'
