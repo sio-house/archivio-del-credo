@@ -15,14 +15,14 @@ const prefisso = base.replace(/\/$/, '');
 
 /** I link assoluti scritti nei file Markdown (es. [testo](/storia/piani)) ricevono anche loro il base. */
 function linkConBase() {
-  const visita = (nodo) => {
+  const visita = (/** @type {import('hast').Nodes} */ nodo) => {
     if (nodo.type === 'element' && nodo.tagName === 'a') {
       const href = nodo.properties?.href;
       if (typeof href === 'string' && href.startsWith('/') && !href.startsWith('//')) nodo.properties.href = prefisso + href;
     }
-    (nodo.children ?? []).forEach(visita);
+    if ('children' in nodo) nodo.children.forEach(visita);
   };
-  return (albero) => visita(albero);
+  return (/** @type {import('hast').Root} */ albero) => visita(albero);
 }
 
 export default defineConfig({
