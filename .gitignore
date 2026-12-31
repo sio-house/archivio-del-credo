@@ -4,5 +4,5 @@ dist/
 
 # Noodle runtime state
 .noodle/
-.worktrees/
+.worktrees
 brain/.obsidian/workspace*.json
